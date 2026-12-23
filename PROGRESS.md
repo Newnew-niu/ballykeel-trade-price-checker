@@ -37,11 +37,6 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 - Uploads are limited to 2 MB.
 - Files must be UTF-8. The error message explains how to save one from Excel.
 
-## Next steps
-
-- The app is complete. The reply to Mary and the short note are drafted in `submission/`, ready for a personal edit.
-- Share the code with WDI (GitHub link or zip).
-
 ## Mistakes made by the AI
 
 | Mistake | How it was caught | Fix |
