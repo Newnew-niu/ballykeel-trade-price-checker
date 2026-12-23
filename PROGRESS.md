@@ -6,7 +6,9 @@
 
 **Stage 2 – Staff dashboard:** CSV upload, checks, preview, confirm, cancel, undo, and customer discount levels.
 A read-only "Current price list" was added after review, so staff can see what is saved.
-Also added the discount calculation (`server/pricing.ts`) with its rounding tests, ready for Stage 3.
+Also added the discount calculation (`server/pricing.ts`) with its rounding tests.
+
+**Stage 3 – Customer dashboard:** part search, own discounted prices, stock status, and price isolation tests.
 
 ## Key decisions and reasons
 
@@ -21,6 +23,9 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 | Part numbers are saved in upper case | `brk-1042` and `BRK-1042` are the same part |
 | A price of 0 is an invalid row | It is far more likely to be a mistake than a free part |
 | Prices with symbols, commas or more than 2 decimals are invalid rows | Guessing what was meant could publish a wrong price |
+| Customers see their own price only, not the list price or exact stock count | The brief asks for their price and in or out of stock, so nothing else is sent |
+| Search matches every word, in any order | "brake pads focus" finds "Front brake pads Ford Focus" |
+| At most 50 results are shown, with a message when there are more | Keeps the page quick and avoids sending the whole price list at once |
 
 ## Known limitations
 
@@ -31,8 +36,7 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 
 ## Next steps
 
-- Stage 3: customer part search, own discounted prices, stock status and price isolation tests.
-- Finish the README.
+- All three stages are complete and waiting for final review.
 - Outside the app, WDI's brief also asks for a reply to Mary's email and a half-page note.
 
 ## Mistakes made by the AI
@@ -45,3 +49,4 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 | Left a Stage 1 test server running, so the Stage 2 browser check first reached old code | An unexpected "does not exist" error on the page | Stopped it and repeated the check on the new code |
 | Staff could import parts but had no way to see them afterwards | The user tried it and could not see their data | Added the "Current price list" and clearer preview wording |
 | The "Import undone" message appeared off screen | Clicking through the app in a browser | The page scrolls to the message after each action |
+| On a phone, the customer's stock column was cut off | Checking the page at 375 pixels wide | Smaller text and spacing in tables on small screens |

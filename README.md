@@ -3,9 +3,6 @@
 A small web app that lets trade customers check their own discounted prices and stock.
 Built with React, Express and SQLite, all in TypeScript.
 
-**Status:** Stages 1 (foundation) and 2 (staff dashboard) of 3 are complete. Part search for customers is next.
-See `PROGRESS.md` for decisions and `SPEC.md` for the full requirements.
-
 ## Install and start
 
 You need Node.js 22.12 or newer.
@@ -30,15 +27,52 @@ http://localhost:3000. Settings are optional; see `.env.example`.
 
 These passwords are public, so do not use these accounts on a live site.
 
-## Try an import
+## Try it
 
-Log in as `mary` and upload `sample-data/parts.csv`. It has five usable parts, one row with a missing
-price (skipped) and one duplicate part number (the last row is used).
-Nothing is saved until you press **Confirm import**; the parts then appear under "Current price list".
+1. Log in as `mary` and upload `sample-data/parts.csv`. It has five usable parts, one row with a missing
+   price (skipped) and one duplicate part number (the last row is used).
+2. Press **Confirm import**. Nothing is saved until you do. The parts then appear under "Current price list".
+3. Log out, log in as each garage and search for `BRK-1042` (list price 52.00).
+   Garage A sees 46.80, Garage B 44.20 and Garage C 41.60.
 
 ## Tests
 
 ```
-npm test
-npm run typecheck
+npm test             # all automated tests
+npm run typecheck    # TypeScript check
 ```
+
+Tests use their own in-memory database, so they never touch your data. They cover login and roles, customer
+price isolation, discounts and rounding, CSV checks, preview, confirm, cancel and undo.
+
+## How it is organised
+
+| Folder | Contents |
+|---|---|
+| `client/src` | React app: one login page and two dashboards |
+| `server` | Express API. `auth.ts` role checks, `csv.ts` file checks, `inventory.ts` import and undo, `pricing.ts` discounts |
+| `shared` | Types and price formatting used by both |
+| `tests` | Automated tests |
+
+## How customer prices are kept private
+
+- The server works out who is asking from their login session, and reads their discount level from the database.
+- The search text is the only thing it accepts from the browser. IDs, roles and discount levels sent by the browser are ignored.
+- Prices are calculated on the server. The response holds only that customer's own price: no list price, no
+  other levels, no other customers.
+- Every staff address refuses customers, and every customer address refuses staff.
+
+## Main decisions
+
+- Prices are whole cents, and discounts round to the nearest cent (half up).
+- A preview is kept on the server, and Confirm sends only its ID, so prices cannot be altered in the browser.
+- Each import runs in one database transaction with its backup: either all of it is saved or none of it.
+
+`PROGRESS.md` has the full list with reasons.
+
+## Limitations
+
+- Login attempts are not limited. Add this, and use HTTPS with `COOKIE_SECURE=true`, before a real launch.
+- Only the most recent import can be undone, and only once.
+- CSV files must be UTF-8 and at most 2 MB.
+- Accounts are created by `npm run seed` only. There is no sign-up or password reset, as agreed in the brief.

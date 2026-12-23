@@ -122,3 +122,17 @@ export function getLastImport(db: Db): LastImport | null {
 function deleteAllPreviews(db: Db): void {
   db.exec('DELETE FROM pending_imports');
 }
+
+/** Finds parts where every search word appears in the part number or description, in any order. */
+export function searchParts(db: Db, search: string, limit: number): Part[] {
+  const words = search.trim().split(/\s+/);
+  // Only the number of conditions depends on the search. The words themselves are passed as
+  // parameters, so they cannot change the SQL (SQL injection).
+  const conditions = words.map(() => "instr(lower(part_number || ' ' || description), lower(?)) > 0").join(' AND ');
+  return db
+    .prepare<unknown[], Part>(
+      `SELECT part_number AS partNumber, description, list_price_cents AS listPriceCents, stock
+       FROM parts WHERE ${conditions} ORDER BY part_number LIMIT ?`,
+    )
+    .all(...words, limit);
+}

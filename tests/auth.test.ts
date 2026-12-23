@@ -131,6 +131,14 @@ describe('staff endpoints', () => {
   });
 });
 
+describe('customer endpoint', () => {
+  it('refuses visitors and staff', async () => {
+    await request(app).get('/api/customer/parts?search=brake').expect(401);
+    const mary = await logInAs(app, 'mary');
+    await mary.get('/api/customer/parts?search=brake').expect(403);
+  });
+});
+
 describe('error handling', () => {
   it('answers malformed JSON with a plain message and no technical details', async () => {
     const response = await request(app).post('/api/login').set('Content-Type', 'application/json').send('{bad').expect(400);

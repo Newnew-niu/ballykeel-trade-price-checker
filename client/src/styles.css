@@ -285,3 +285,50 @@ th {
 .row-unused {
   color: var(--muted);
 }
+
+/* Customer dashboard */
+.search {
+  margin-bottom: 1.25rem;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.search-row input {
+  flex: 1 1 14rem;
+  width: auto;
+  margin-bottom: 0;
+}
+
+.in-stock {
+  color: #1c5320;
+  font-weight: 600;
+}
+
+.out-of-stock {
+  color: #8e1b1b;
+  font-weight: 600;
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .page {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .card {
+    padding: 1rem 0.75rem;
+  }
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.35rem;
+  }
+}

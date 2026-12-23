@@ -67,3 +67,20 @@ export interface Customer {
   displayName: string;
   discountLevel: DiscountLevel;
 }
+
+/** A part as shown to a customer. Leaves out the list price and the exact stock count. */
+export interface CustomerPart {
+  partNumber: string;
+  description: string;
+  /** This customer's own price, after their discount and excluding VAT. */
+  yourPriceCents: number;
+  inStock: boolean;
+}
+
+export interface CustomerSearchResult {
+  /** The level used for these prices, so the page always shows the matching one. */
+  discountLevel: DiscountLevel;
+  parts: CustomerPart[];
+  /** True when more parts matched than are shown. */
+  hasMore: boolean;
+}

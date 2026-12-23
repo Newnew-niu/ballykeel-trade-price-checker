@@ -52,7 +52,7 @@ export function App() {
     <Layout user={user} onLogOut={logOut} error={error}>
       <Routes>
         {user.role === 'staff' && <Route path="/staff" element={<StaffPage />} />}
-        {user.role === 'customer' && <Route path="/customer" element={<CustomerPage user={user} />} />}
+        {user.role === 'customer' && <Route path="/customer" element={<CustomerPage discountLevel={user.discountLevel!} />} />}
         <Route path="*" element={<Navigate to={homePath} replace />} />
       </Routes>
     </Layout>

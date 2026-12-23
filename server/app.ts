@@ -23,7 +23,7 @@ export function createApp(db: Db) {
 
   app.use('/api', authRoutes(db));
   app.use('/api/staff', staffRoutes(db));
-  app.use('/api/customer', customerRoutes());
+  app.use('/api/customer', customerRoutes(db));
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'That page or action does not exist.' });
   });
