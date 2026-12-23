@@ -190,6 +190,24 @@ describe('undo', () => {
   });
 });
 
+describe('current price list', () => {
+  const list = async () => (await mary.get('/api/staff/parts').expect(200)).body;
+
+  it('shows saved parts only, and follows each import and undo', async () => {
+    const { body } = await upload(FIRST_FILE).expect(200);
+    expect(await list()).toEqual([]); // A preview is not saved.
+
+    await confirm(body.previewId).expect(200);
+    expect(await list()).toEqual([
+      { partNumber: 'A-1', description: 'Pads', listPriceCents: 1000, stock: 5 },
+      { partNumber: 'A-2', description: 'Filter', listPriceCents: 2000, stock: 6 },
+    ]);
+
+    await undo().expect(204);
+    expect(await list()).toEqual([]);
+  });
+});
+
 describe('customer management', () => {
   const idOf = (username: string) => db.prepare('SELECT id FROM users WHERE username = ?').pluck().get(username);
 

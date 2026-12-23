@@ -4,7 +4,7 @@ import type { Customer } from '../../shared/types';
 import { requireRole } from '../auth';
 import { CsvError, readPartsCsv } from '../csv';
 import type { Db } from '../db';
-import { cancelPreview, confirmImport, createPreview, getLastImport, undoLastImport } from '../inventory';
+import { cancelPreview, confirmImport, createPreview, getLastImport, listParts, undoLastImport } from '../inventory';
 
 // Uploads stay in memory and are never written to disk.
 const upload = multer({
@@ -32,6 +32,10 @@ export function staffRoutes(db: Db): Router {
   const router = Router();
   // Applies to every route added below, so a new staff route cannot be left unprotected.
   router.use(requireRole('staff'));
+
+  router.get('/parts', (_req, res) => {
+    res.json(listParts(db));
+  });
 
   // --- CSV import ---
 

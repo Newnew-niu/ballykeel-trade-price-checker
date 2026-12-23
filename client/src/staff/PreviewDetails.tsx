@@ -16,7 +16,8 @@ export function PreviewDetails({ preview }: { preview: ImportPreview }) {
   return (
     <>
       <p>
-        Preview of <strong>{preview.fileName}</strong>. Nothing has been changed yet.
+        Preview of <strong>{preview.fileName}</strong>. Nothing has been saved yet.
+        {preview.previewId && ' Check the details, then press Confirm import at the bottom to save them.'}
       </p>
       <ul>
         <li>New parts: {newParts.length}</li>

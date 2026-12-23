@@ -102,6 +102,15 @@ export function undoLastImport(db: Db): boolean {
   })();
 }
 
+export function listParts(db: Db): Part[] {
+  return db
+    .prepare<[], Part>(
+      `SELECT part_number AS partNumber, description, list_price_cents AS listPriceCents, stock
+       FROM parts ORDER BY part_number`,
+    )
+    .all();
+}
+
 export function getLastImport(db: Db): LastImport | null {
   const row = db
     .prepare<[], LastImport>('SELECT file_name AS fileName, imported_at AS importedAt FROM last_import')

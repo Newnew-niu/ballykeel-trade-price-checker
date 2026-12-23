@@ -4,8 +4,13 @@ import { api, ApiError } from '../api';
 import { Message } from '../Message';
 import { InvalidRowsTable, PreviewDetails } from './PreviewDetails';
 
+interface Props {
+  /** Called after an import or undo, so the price list on the page can refresh. */
+  onPartsChanged: () => void;
+}
+
 /** Upload, preview, confirm or cancel, and undo. */
-export function ImportSection() {
+export function ImportSection({ onPartsChanged }: Props) {
   const section = useRef<HTMLElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState<ImportPreview | null>(null);
@@ -56,7 +61,8 @@ export function ImportSection() {
       const previewId = preview?.previewId;
       setPreview(null); // A failed preview cannot be confirmed again; staff must upload again.
       setLastImport(await api<LastImport>('/staff/import/confirm', { method: 'POST', body: { previewId } }));
-      setSuccess('Import complete. The price list has been updated.');
+      onPartsChanged();
+      setSuccess('Import complete. You can see the updated parts under "Current price list" below.');
     });
   }
 
@@ -73,6 +79,7 @@ export function ImportSection() {
       setAskingToUndo(false);
       await api('/staff/import/undo', { method: 'POST' });
       setLastImport(null);
+      onPartsChanged();
       setSuccess('Import undone. The price list is back to how it was before that import.');
     });
   }

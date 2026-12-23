@@ -114,6 +114,7 @@ describe('role-based access', () => {
 
 describe('staff endpoints', () => {
   const endpoints = [
+    ['get', '/api/staff/parts'],
     ['get', '/api/staff/import/last'],
     ['post', '/api/staff/import/preview'],
     ['post', '/api/staff/import/confirm'],

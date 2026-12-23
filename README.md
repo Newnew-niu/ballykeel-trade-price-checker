@@ -34,6 +34,7 @@ These passwords are public, so do not use these accounts on a live site.
 
 Log in as `mary` and upload `sample-data/parts.csv`. It has five usable parts, one row with a missing
 price (skipped) and one duplicate part number (the last row is used).
+Nothing is saved until you press **Confirm import**; the parts then appear under "Current price list".
 
 ## Tests
 

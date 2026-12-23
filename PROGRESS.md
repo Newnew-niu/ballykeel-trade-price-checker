@@ -5,6 +5,7 @@
 **Stage 1 – Foundation:** database, four test accounts, login and logout, sessions, role checks, login page.
 
 **Stage 2 – Staff dashboard:** CSV upload, checks, preview, confirm, cancel, undo, and customer discount levels.
+A read-only "Current price list" was added after review, so staff can see what is saved.
 Also added the discount calculation (`server/pricing.ts`) with its rounding tests, ready for Stage 3.
 
 ## Key decisions and reasons
@@ -42,4 +43,5 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 | Every test hashed four passwords at full strength, so 20 tests took 9 seconds | Test run time | Tests use a cheaper hash, except the one that checks the real strength |
 | Used `Map.groupBy` without the matching TypeScript setting. All tests passed anyway | The type check | Set the TypeScript target to ES2024 |
 | Left a Stage 1 test server running, so the Stage 2 browser check first reached old code | An unexpected "does not exist" error on the page | Stopped it and repeated the check on the new code |
+| Staff could import parts but had no way to see them afterwards | The user tried it and could not see their data | Added the "Current price list" and clearer preview wording |
 | The "Import undone" message appeared off screen | Clicking through the app in a browser | The page scrolls to the message after each action |
