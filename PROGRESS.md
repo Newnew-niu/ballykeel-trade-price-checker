@@ -39,8 +39,8 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 
 ## Next steps
 
-- All three stages are complete and waiting for final review.
-- Outside the app, WDI's brief also asks for a reply to Mary's email and a half-page note.
+- The app is complete. The reply to Mary and the short note are drafted in `submission/`, ready for a personal edit.
+- Share the code with WDI (GitHub link or zip).
 
 ## Mistakes made by the AI
 

@@ -42,6 +42,7 @@ All are in `sample-data`. Import `parts.csv` first to see price changes.
 | File | What happens |
 |---|---|
 | `parts.csv` | Five parts, one invalid row and one duplicate |
+| `parts-100-items.csv` | 100 valid parts, for a more realistic price list |
 | `price-changes.csv` | The preview shows old and new prices for four parts, plus one new part |
 | `missing-values.csv` | Two valid parts; four rows are skipped for a missing value |
 | `invalid-values.csv` | Two valid parts; four rows are skipped for a negative, text or zero value |

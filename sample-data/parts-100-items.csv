@@ -1,0 +1,101 @@
+part_number,description,list_price,stock
+BRK-2001,Rear brake pads Ford Focus 2011-2018,31.50,24
+BRK-2002,Rear brake pads Ford Fiesta 2013-2017,37.03,37
+BRK-2003,Rear brake pads VW Golf 2013-2020,34.66,60
+BRK-2004,Rear brake pads VW Passat 2015-2019,32.29,45
+BRK-2005,Rear brake pads Toyota Corolla 2013-2018,37.82,2
+BRK-2006,Rear brake pads Toyota Yaris 2012-2019,35.45,12
+BRK-2007,Rear brake pads Skoda Octavia 2013-2020,33.08,18
+BRK-2008,Rear brake pads Hyundai Tucson 2015-2020,38.61,0
+BRK-2009,Rear brake pads Nissan Qashqai 2014-2020,36.24,31
+BRK-2010,Rear brake pads Opel Astra 2010-2015,33.87,0
+BRK-2101,Front brake discs pair Ford Focus 2011-2018,76.82,18
+BRK-2102,Front brake discs pair Ford Fiesta 2013-2017,89.91,0
+BRK-2103,Front brake discs pair VW Golf 2013-2020,84.30,31
+BRK-2104,Front brake discs pair VW Passat 2015-2019,78.69,0
+BRK-2105,Front brake discs pair Toyota Corolla 2013-2018,91.78,5
+BRK-2106,Front brake discs pair Toyota Yaris 2012-2019,86.17,3
+BRK-2107,Front brake discs pair Skoda Octavia 2013-2020,80.56,9
+BRK-2108,Front brake discs pair Hyundai Tucson 2015-2020,74.95,24
+BRK-2109,Front brake discs pair Nissan Qashqai 2014-2020,88.04,37
+BRK-2110,Front brake discs pair Opel Astra 2010-2015,82.43,60
+FLT-2001,Oil filter Ford Focus 2011-2018,8.87,9
+FLT-2002,Oil filter Ford Fiesta 2013-2017,10.34,24
+FLT-2003,Oil filter VW Golf 2013-2020,9.71,37
+FLT-2004,Oil filter VW Passat 2015-2019,9.08,60
+FLT-2005,Oil filter Toyota Corolla 2013-2018,8.45,45
+FLT-2006,Oil filter Toyota Yaris 2012-2019,9.92,2
+FLT-2007,Oil filter Skoda Octavia 2013-2020,9.29,12
+FLT-2008,Oil filter Hyundai Tucson 2015-2020,8.66,18
+FLT-2009,Oil filter Nissan Qashqai 2014-2020,10.13,0
+FLT-2010,Oil filter Opel Astra 2010-2015,9.50,31
+FLT-2101,Air filter Ford Focus 2011-2018,15.86,12
+FLT-2102,Air filter Ford Fiesta 2013-2017,14.75,18
+FLT-2103,Air filter VW Golf 2013-2020,17.34,0
+FLT-2104,Air filter VW Passat 2015-2019,16.23,31
+FLT-2105,Air filter Toyota Corolla 2013-2018,15.12,0
+FLT-2106,Air filter Toyota Yaris 2012-2019,17.71,5
+FLT-2107,Air filter Skoda Octavia 2013-2020,16.60,3
+FLT-2108,Air filter Hyundai Tucson 2015-2020,15.49,9
+FLT-2109,Air filter Nissan Qashqai 2014-2020,18.08,24
+FLT-2110,Air filter Opel Astra 2010-2015,16.97,37
+FLT-2201,Cabin filter Ford Focus 2011-2018,13.88,3
+FLT-2202,Cabin filter Ford Fiesta 2013-2017,12.92,9
+FLT-2203,Cabin filter VW Golf 2013-2020,15.16,24
+FLT-2204,Cabin filter VW Passat 2015-2019,14.20,37
+FLT-2205,Cabin filter Toyota Corolla 2013-2018,13.24,60
+FLT-2206,Cabin filter Toyota Yaris 2012-2019,15.48,45
+FLT-2207,Cabin filter Skoda Octavia 2013-2020,14.52,2
+FLT-2208,Cabin filter Hyundai Tucson 2015-2020,13.56,12
+FLT-2209,Cabin filter Nissan Qashqai 2014-2020,12.60,18
+FLT-2210,Cabin filter Opel Astra 2010-2015,14.84,0
+SUS-2001,Front shock absorber Ford Focus 2011-2018,70.20,2
+SUS-2002,Front shock absorber Ford Fiesta 2013-2017,65.52,12
+SUS-2003,Front shock absorber VW Golf 2013-2020,76.44,18
+SUS-2004,Front shock absorber VW Passat 2015-2019,71.76,0
+SUS-2005,Front shock absorber Toyota Corolla 2013-2018,67.08,31
+SUS-2006,Front shock absorber Toyota Yaris 2012-2019,62.40,0
+SUS-2007,Front shock absorber Skoda Octavia 2013-2020,73.32,5
+SUS-2008,Front shock absorber Hyundai Tucson 2015-2020,68.64,3
+SUS-2009,Front shock absorber Nissan Qashqai 2014-2020,63.96,9
+SUS-2010,Front shock absorber Opel Astra 2010-2015,74.88,24
+SUS-2101,Anti-roll bar link Ford Focus 2011-2018,16.05,5
+SUS-2102,Anti-roll bar link Ford Fiesta 2013-2017,15.00,3
+SUS-2103,Anti-roll bar link VW Golf 2013-2020,13.95,9
+SUS-2104,Anti-roll bar link VW Passat 2015-2019,16.40,24
+SUS-2105,Anti-roll bar link Toyota Corolla 2013-2018,15.35,37
+SUS-2106,Anti-roll bar link Toyota Yaris 2012-2019,14.30,60
+SUS-2107,Anti-roll bar link Skoda Octavia 2013-2020,16.75,45
+SUS-2108,Anti-roll bar link Hyundai Tucson 2015-2020,15.70,2
+SUS-2109,Anti-roll bar link Nissan Qashqai 2014-2020,14.65,12
+SUS-2110,Anti-roll bar link Opel Astra 2010-2015,17.10,18
+CLT-2001,Clutch kit Ford Focus 2011-2018,222.04,45
+CLT-2002,Clutch kit Ford Fiesta 2013-2017,207.88,2
+CLT-2003,Clutch kit VW Golf 2013-2020,193.72,12
+CLT-2004,Clutch kit VW Passat 2015-2019,226.76,18
+CLT-2005,Clutch kit Toyota Corolla 2013-2018,212.60,0
+CLT-2006,Clutch kit Toyota Yaris 2012-2019,198.44,31
+CLT-2007,Clutch kit Skoda Octavia 2013-2020,231.48,0
+CLT-2008,Clutch kit Hyundai Tucson 2015-2020,217.32,5
+CLT-2009,Clutch kit Nissan Qashqai 2014-2020,203.16,3
+CLT-2010,Clutch kit Opel Astra 2010-2015,189.00,9
+BAT-2001,Car battery 12V 45Ah,79.00,8
+BAT-2002,Car battery 12V 70Ah,118.50,11
+BAT-2003,AGM stop-start battery 12V 70Ah,164.00,4
+BAT-2004,Van battery 12V 95Ah,149.95,0
+WPR-2001,Wiper blade 16 inch,9.80,55
+WPR-2002,Wiper blade 18 inch,10.40,48
+WPR-2003,Wiper blade 20 inch,11.60,0
+WPR-2004,Wiper blade 26 inch,15.30,26
+BLB-2001,Headlight bulb H4 12V,5.95,90
+BLB-2002,Headlight bulb H7 12V,6.45,120
+BLB-2003,Brake light bulb P21/5W,1.85,200
+OIL-2001,Engine oil 5W-30 5 litre,34.95,42
+OIL-2002,Engine oil 10W-40 5 litre,27.50,36
+OIL-2003,Brake fluid DOT 4 1 litre,8.95,0
+OIL-2004,Antifreeze coolant 5 litre,18.75,29
+EXH-2001,Exhaust clamp 45mm,3.25,75
+EXH-2002,Exhaust clamp 55mm,3.65,64
+EXH-2003,Universal exhaust rubber mount,4.10,0
+SPK-2001,Spark plug standard 14mm,4.95,150
+SPK-2002,Iridium spark plug 14mm,12.35,40
