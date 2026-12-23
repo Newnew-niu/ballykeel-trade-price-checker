@@ -39,6 +39,15 @@ const SCHEMA = `
     file_name   TEXT NOT NULL,
     imported_at TEXT NOT NULL
   );
+
+  -- Checked uploads waiting for Confirm or Cancel. Confirm reads the rows from here,
+  -- never from the browser. Each staff member has one at most.
+  CREATE TABLE IF NOT EXISTS pending_imports (
+    user_id    INTEGER PRIMARY KEY REFERENCES users (id),
+    preview_id TEXT NOT NULL UNIQUE,
+    file_name  TEXT NOT NULL,
+    parts_json TEXT NOT NULL
+  );
 `;
 
 /** Opens the database and creates any missing tables. Tests pass ':memory:'. */

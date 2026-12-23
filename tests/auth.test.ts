@@ -83,8 +83,7 @@ describe('passwords and sessions', () => {
 });
 
 describe('role-based access', () => {
-  // The staff and customer routes arrive in later stages. A 404 here means the
-  // role check let the request through and there is no route behind it yet.
+  // These paths do not exist, so a 404 means the role check let the request through.
   it.each(['/api/staff/anything', '/api/customer/anything'])('blocks %s when logged out', async (path) => {
     await request(app).get(path).expect(401);
   });
@@ -110,6 +109,24 @@ describe('role-based access', () => {
     const response = await agent.get('/api/me');
     expect(response.body).toMatchObject({ role: 'customer', discountLevel: 'Bronze' });
     await agent.get('/api/staff/anything?role=staff').set('X-Role', 'staff').expect(403);
+  });
+});
+
+describe('staff endpoints', () => {
+  const endpoints = [
+    ['get', '/api/staff/import/last'],
+    ['post', '/api/staff/import/preview'],
+    ['post', '/api/staff/import/confirm'],
+    ['post', '/api/staff/import/cancel'],
+    ['post', '/api/staff/import/undo'],
+    ['get', '/api/staff/customers'],
+    ['patch', '/api/staff/customers/2'],
+  ] as const;
+
+  it.each(endpoints)('%s %s refuses visitors and customers', async (method, path) => {
+    await request(app)[method](path).expect(401);
+    const garage = await logInAs(app, 'garage-a');
+    await garage[method](path).expect(403);
   });
 });
 

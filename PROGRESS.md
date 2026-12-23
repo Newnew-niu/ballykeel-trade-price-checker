@@ -1,0 +1,45 @@
+# Progress
+
+## Completed
+
+**Stage 1 – Foundation:** database, four test accounts, login and logout, sessions, role checks, login page.
+
+**Stage 2 – Staff dashboard:** CSV upload, checks, preview, confirm, cancel, undo, and customer discount levels.
+Also added the discount calculation (`server/pricing.ts`) with its rounding tests, ready for Stage 3.
+
+## Key decisions and reasons
+
+| Decision | Reason |
+|---|---|
+| Money is stored and calculated as whole cents | Decimals such as 8.955 cannot be stored exactly and can round the wrong way |
+| The session holds only the user ID | Role and discount level come from the database on every request, so the browser cannot change them and staff changes apply at once |
+| Previews are stored in the database; Confirm accepts only a preview ID | Rows or prices edited in the browser can never be saved |
+| Any import or undo cancels all open previews | Their "current price" column would be out of date |
+| The backup, the import and the undo record are saved in one transaction | A failure halfway leaves everything as it was |
+| A file that changes nothing cannot be confirmed | It would replace the useful backup with an identical copy |
+| Part numbers are saved in upper case | `brk-1042` and `BRK-1042` are the same part |
+| A price of 0 is an invalid row | It is far more likely to be a mistake than a free part |
+| Prices with symbols, commas or more than 2 decimals are invalid rows | Guessing what was meant could publish a wrong price |
+
+## Known limitations
+
+- Login attempts are not limited. Add this before a real launch.
+- Only the latest import can be undone. If two staff import one after the other, only the second can be undone.
+- Uploads are limited to 2 MB.
+- Files must be UTF-8. The error message explains how to save one from Excel.
+
+## Next steps
+
+- Stage 3: customer part search, own discounted prices, stock status and price isolation tests.
+- Finish the README.
+- Outside the app, WDI's brief also asks for a reply to Mary's email and a half-page note.
+
+## Mistakes made by the AI
+
+| Mistake | How it was caught | Fix |
+|---|---|---|
+| Said the app was ready to try at localhost:5173 after shutting its server down | The user could not open the site | Restarted it, left it running and explained how to start it |
+| Every test hashed four passwords at full strength, so 20 tests took 9 seconds | Test run time | Tests use a cheaper hash, except the one that checks the real strength |
+| Used `Map.groupBy` without the matching TypeScript setting. All tests passed anyway | The type check | Set the TypeScript target to ES2024 |
+| Left a Stage 1 test server running, so the Stage 2 browser check first reached old code | An unexpected "does not exist" error on the page | Stopped it and repeated the check on the new code |
+| The "Import undone" message appeared off screen | Clicking through the app in a browser | The page scrolls to the message after each action |

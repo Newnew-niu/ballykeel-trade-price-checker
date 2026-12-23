@@ -3,7 +3,8 @@
 A small web app that lets trade customers check their own discounted prices and stock.
 Built with React, Express and SQLite, all in TypeScript.
 
-**Status:** Stage 1 of 3 (foundation) is complete: login, logout, roles and access control.
+**Status:** Stages 1 (foundation) and 2 (staff dashboard) of 3 are complete. Part search for customers is next.
+See `PROGRESS.md` for decisions and `SPEC.md` for the full requirements.
 
 ## Install and start
 
@@ -28,6 +29,11 @@ http://localhost:3000. Settings are optional; see `.env.example`.
 | `garage-c` | `GarageC-Gold-2026` | Trade customer | Gold |
 
 These passwords are public, so do not use these accounts on a live site.
+
+## Try an import
+
+Log in as `mary` and upload `sample-data/parts.csv`. It has five usable parts, one row with a missing
+price (skipped) and one duplicate part number (the last row is used).
 
 ## Tests
 
