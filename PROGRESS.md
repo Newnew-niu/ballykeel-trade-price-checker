@@ -10,6 +10,8 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 
 **Stage 3 – Customer dashboard:** part search, own discounted prices, stock status, and price isolation tests.
 
+**After Stage 3:** customer search on the staff dashboard, and seven more sample CSV files, each checked by a test.
+
 ## Key decisions and reasons
 
 | Decision | Reason |
@@ -26,6 +28,7 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 | Customers see their own price only, not the list price or exact stock count | The brief asks for their price and in or out of stock, so nothing else is sent |
 | Search matches every word, in any order | "brake pads focus" finds "Front brake pads Ford Focus" |
 | At most 50 results are shown, with a message when there are more | Keeps the page quick and avoids sending the whole price list at once |
+| Customer search filters in the browser | Staff already receive the full customer list (about 150), so no extra server request is needed |
 
 ## Known limitations
 
@@ -50,3 +53,4 @@ Also added the discount calculation (`server/pricing.ts`) with its rounding test
 | Staff could import parts but had no way to see them afterwards | The user tried it and could not see their data | Added the "Current price list" and clearer preview wording |
 | The "Import undone" message appeared off screen | Clicking through the app in a browser | The page scrolls to the message after each action |
 | On a phone, the customer's stock column was cut off | Checking the page at 375 pixels wide | Smaller text and spacing in tables on small screens |
+| At 375 pixels wide, the discount level dropdowns were cut off | Measuring the table width in a browser | Tighter spacing in tables and dropdowns on small screens |

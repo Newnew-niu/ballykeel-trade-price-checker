@@ -183,3 +183,26 @@ Additional requirements:
 4. Undo restores parts data only and must not affect customer discount levels. Only the most recent import can be undone, and the Undo button must be disabled afterwards until another import succeeds.
 5. Create CLAUDE.md (project rules and run commands, kept short) and PROGRESS.md (completed work, key decisions and reasons, next steps, and mistakes made by the AI). Update PROGRESS.md before each stage's commit.
 6. Save my full original prompt, together with these additional requirements, as SPEC.md in the repository.
+
+---
+
+Requirements added after Stage 3:
+
+A. Customer search
+- Add one text box with the visible label "Search by name, username or discount level" above the customer list.
+- Filter as staff type. Show a customer if any one of the three fields contains the search text. For example, "garage-a" finds Garage A and "gold" finds all Gold customers.
+- Ignore upper/lower case and spaces at the start and end. An empty box shows everyone.
+- Show the username in the list if it is not already there, so staff can see why a row matched.
+- If nothing matches, show "No customers match your search".
+- Keep the search text after a level is changed. If staff searched "gold" and change a customer to Silver, that row leaves the filtered list. This is correct, but the success message must stay visible.
+- Filter in the browser using a small, separate function. Match the existing design and make it work at 375 pixels wide.
+
+B. CSV files, in sample-data
+Use the headers part_number,description,list_price,stock unless stated otherwise. Use realistic made-up car parts, UTF-8, and 3 to 8 rows per file.
+- wrong-headers.csv: incorrect column names. The file is rejected.
+- missing-values.csv: valid rows plus rows missing a part number, description, price or stock. The bad rows are skipped with reasons.
+- invalid-values.csv: valid rows plus a negative price, negative stock, a text price and a zero price. The bad rows are skipped with reasons.
+- duplicate-parts.csv: one part number repeated with different prices. The last valid row is used, with a warning.
+- price-changes.csv: parts from parts.csv with different valid prices, plus one new part. After parts.csv is imported, the preview shows old and new prices.
+- headers-only.csv: the header row and no parts. The file is rejected.
+- all-invalid.csv: every row is invalid. The file is rejected.

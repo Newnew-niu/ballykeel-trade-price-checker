@@ -35,6 +35,21 @@ These passwords are public, so do not use these accounts on a live site.
 3. Log out, log in as each garage and search for `BRK-1042` (list price 52.00).
    Garage A sees 46.80, Garage B 44.20 and Garage C 41.60.
 
+### More sample files
+
+All are in `sample-data`. Import `parts.csv` first to see price changes.
+
+| File | What happens |
+|---|---|
+| `parts.csv` | Five parts, one invalid row and one duplicate |
+| `price-changes.csv` | The preview shows old and new prices for four parts, plus one new part |
+| `missing-values.csv` | Two valid parts; four rows are skipped for a missing value |
+| `invalid-values.csv` | Two valid parts; four rows are skipped for a negative, text or zero value |
+| `duplicate-parts.csv` | One part appears three times; the last price (192.00) is used, with a warning |
+| `wrong-headers.csv` | Rejected: incorrect column names |
+| `headers-only.csv` | Rejected: no parts |
+| `all-invalid.csv` | Rejected: every row is invalid |
+
 ## Tests
 
 ```

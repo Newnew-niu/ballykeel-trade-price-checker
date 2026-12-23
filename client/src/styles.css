@@ -329,6 +329,10 @@ th {
 
   th,
   td {
-    padding: 0.5rem 0.35rem;
+    padding: 0.5rem 0.25rem;
+  }
+
+  select {
+    padding: 0.4rem 0.1rem;
   }
 }
